@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartShop — aqlli xaridlar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo">Smart<span>Shop</span></div>
+    <nav class="nav">
+      <a href="#mahsulotlar">Mahsulotlar</a>
+      <a href="#haqida">Biz haqimizda</a>
+      <a href="#aloqa">Aloqa</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn">
+      Savat <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Xorazmdan butun O'zbekistonga</p>
+      <h1>Texnika xarid qilish endi <em>aqlli</em> bo'ldi.</h1>
+      <p class="hero-desc">SmartShop — sifatli elektronika va aksessuarlarni qulay narxlarda taqdim etuvchi onlayn do'kon. Tanla, savatga qo'sh, buyurtma ber.</p>
+      <a href="#mahsulotlar" class="btn-primary">Xaridni boshlash</a>
+    </div>
+    <div class="hero-visual">
+      <img src="https://picsum.photos/seed/smartshophero/560/560" alt="SmartShop mahsulotlari" />
+    </div>
+  </div>
+</section>
+
+<section class="products" id="mahsulotlar">
+  <div class="wrap">
+    <h2>Mahsulotlar</h2>
+    <p class="section-sub">Har biri sinovdan o'tgan, sifatli tovarlar.</p>
+    <div class="category-tabs" id="categoryTabs"></div>
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+</section>
+
+<section class="about" id="haqida">
+  <div class="wrap about-inner">
+    <div>
+      <h2>Nega aynan SmartShop?</h2>
+      <ul class="about-list">
+        <li>Original mahsulotlar, kafolat bilan</li>
+        <li>Xorazm va butun O'zbekiston bo'ylab yetkazib berish</li>
+        <li>Xavfsiz buyurtma — captcha tekshiruvi bilan himoyalangan</li>
+      </ul>
+    </div>
+    <img src="https://picsum.photos/seed/smartshopabout/480/360" alt="Do'kon haqida" />
+  </div>
+</section>
+
+<footer class="site-footer" id="aloqa">
+  <div class="wrap footer-inner">
+    <div class="logo">Smart<span>Shop</span></div>
+    <p>Aloqa: +998 90 000 00 00 &middot; Yangariq, Xorazm &middot; <a href="admin.html" class="admin-back">Admin</a></p>
+  </div>
+</footer>
+
+<!-- Savat paneli -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-head">
+    <h3>Savat</h3>
+    <button id="closeCart" aria-label="Yopish">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total">Jami: <span id="cartTotal">0</span> so'm</div>
+    <button class="btn-primary" id="checkoutBtn">Buyurtma berish</button>
+  </div>
+</aside>
+
+<!-- Buyurtma / captcha modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" id="closeModal" aria-label="Yopish">&times;</button>
+    <h3>Buyurtmani tasdiqlash</h3>
+    <form id="orderForm">
+      <label>Ismingiz
+        <input type="text" id="custName" required placeholder="Ismingizni kiriting">
+      </label>
+      <label>Telefon raqam
+        <input type="tel" id="custPhone" required placeholder="+998 90 000 00 00">
+      </label>
+      <div class="captcha-box">
+        <label id="captchaLabel">Tekshiruv: 3 + 4 = ?</label>
+        <input type="text" id="captchaInput" required placeholder="Javobni yozing">
+        <span class="captcha-error" id="captchaError"></span>
+      </div>
+      <button type="submit" class="btn-primary">Tasdiqlash</button>
+    </form>
+    <div class="order-success" id="orderSuccess">
+      <p>Buyurtmangiz qabul qilindi! Tez orada siz bilan bog'lanamiz.</p>
+    </div>
+  </div>
+</div>
+
+<script src="products.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

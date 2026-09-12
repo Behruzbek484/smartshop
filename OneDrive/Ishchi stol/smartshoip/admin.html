@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartShop — Admin panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo">Smart<span>Shop</span> <small class="admin-tag">admin</small></div>
+    <a href="index.html" class="admin-back">&larr; Saytga qaytish</a>
+  </div>
+</header>
+
+<!-- Login ekrani -->
+<section class="admin-login-wrap" id="loginScreen">
+  <div class="admin-login-box">
+    <h2>Admin panelga kirish</h2>
+    <p class="section-sub">Faqat sen bilasan deb hisoblangan parolni kirit.</p>
+    <input type="password" id="adminPassword" placeholder="Parol">
+    <span class="captcha-error" id="loginError"></span>
+    <button class="btn-primary" id="loginBtn">Kirish</button>
+  </div>
+</section>
+
+<!-- Admin dashboard -->
+<section class="admin-dashboard wrap" id="dashboard" style="display:none;">
+  <div class="admin-head">
+    <h2>Mahsulotlarni boshqarish</h2>
+    <div class="admin-head-right">
+      <span class="save-status" id="saveStatus"></span>
+      <button class="btn-primary" id="downloadBtn">Zaxira nusxa yuklab olish</button>
+    </div>
+  </div>
+  <p class="section-sub">
+    Bu yerda qilgan har bir o'zgarish darhol saytga qo'shiladi (shu brauzerda).
+    "Zaxira nusxa" tugmasi esa boshqa qurilmalarda ham ko'rinishi uchun kerak
+    bo'lganda foydalaniladigan fayl beradi.
+  </p>
+
+  <div class="admin-add-card">
+    <h3>Yangi mahsulot qo'shish</h3>
+    <div class="admin-form-row">
+      <input type="text" id="newName" placeholder="Mahsulot nomi">
+      <input type="text" id="newCategory" placeholder="Kategoriya (masalan: Elektronika)">
+      <input type="number" id="newPrice" placeholder="Narxi (so'm)">
+      <input type="text" id="newImg" placeholder="Rasm manzili (URL, ixtiyoriy)">
+      <button class="btn-primary" id="addProductBtn">Qo'shish</button>
+    </div>
+  </div>
+
+  <div class="admin-table-wrap">
+    <table class="admin-table" id="productTable">
+      <thead>
+        <tr>
+          <th>Rasm</th>
+          <th>Nomi</th>
+          <th>Kategoriya</th>
+          <th>Narxi</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="productTableBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<script src="products.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
