@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OnlineShopMIX</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-text">Online<span class="logo-mix">Shop</span><span class="logo-mix2">MIX</span></span>
+    </a>
+
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Tovar qidirish..." oninput="filterProducts()"/>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-cart" onclick="toggleCart()">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="btn-admin" onclick="toggleAdmin()">
+        <i class="fas fa-grip-lines"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob blob1"></div>
+  <div class="hero-blob blob2"></div>
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">🔥 Yangi kolleksiya</div>
+      <h1>Hamma narsa<br/><span class="gradient-text">bir joyda</span></h1>
+      <p>Elektronika, kiyim, oziq-ovqat va boshqa minglab tovarlar</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary">Xarid boshlash <i class="fas fa-arrow-right"></i></a>
+        <a href="#categories" class="btn-ghost">Kategoriyalar</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong id="productCount">0</strong><span>Tovar</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>24/7</strong><span>Yetkazib berish</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>100%</strong><span>Sifat kafolati</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card hc1">📱<span>Elektronika</span></div>
+      <div class="hero-card hc2">👟<span>Kiyim</span></div>
+      <div class="hero-card hc3">🍎<span>Oziq-ovqat</span></div>
+      <div class="hero-card hc4">🏠<span>Uy uchun</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- KATEGORIYALAR -->
+<section class="cat-section" id="categories">
+  <div class="container">
+    <div class="section-head">
+      <h2>Kategoriyalar</h2>
+    </div>
+    <div class="cat-pills" id="catPills">
+      <button class="cat-pill active" onclick="filterByCategory('Barchasi')">Barchasi</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAHSULOTLAR -->
+<section class="products-section" id="products">
+  <div class="container">
+    <div class="section-head">
+      <h2>Mahsulotlar</h2>
+      <div class="sort-bar">
+        <select onchange="sortProducts(this.value)">
+          <option value="default">Saralash</option>
+          <option value="low">Narx: past → yuqori</option>
+          <option value="high">Narx: yuqori → past</option>
+          <option value="name">Nom bo'yicha</option>
+        </select>
+      </div>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none">
+      <div class="empty-icon">🛒</div>
+      <p>Hozircha mahsulot yo'q. Admin paneldan tovar qo'shing!</p>
+    </div>
+  </div>
+</section>
+
+<!-- CART OVERLAY -->
+<div class="overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<!-- SAVATCHA -->
+<div class="cart-panel" id="cartPanel">
+  <div class="panel-header">
+    <h3><i class="fas fa-shopping-bag"></i> Savatcha</h3>
+    <button class="close-btn" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty-msg">Savatcha bo'sh</div>
+  </div>
+  <div class="cart-footer" id="cartFooter">
+    <div class="cart-total-row">
+      <span>Jami:</span>
+      <strong id="cartTotal">0 so'm</strong>
+    </div>
+    <button class="btn-primary full-width" onclick="openCheckout()">
+      Buyurtma berish <i class="fas fa-bolt"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ADMIN OVERLAY -->
+<div class="overlay" id="adminOverlay" onclick="closeAdmin()"></div>
+
+<!-- ADMIN PANEL -->
+<div class="side-panel" id="adminPanel">
+  <div class="panel-header">
+    <h3><i class="fas fa-cog"></i> Admin Panel</h3>
+    <button class="close-btn" onclick="closeAdmin()"><i class="fas fa-times"></i></button>
+  </div>
+
+  <div class="admin-tabs">
+    <button class="atab active" id="atab1" onclick="switchTab(1)"><i class="fas fa-plus"></i> Tovar</button>
+    <button class="atab" id="atab2" onclick="switchTab(2)"><i class="fas fa-box"></i> Tovarlar</button>
+    <button class="atab" id="atab3" onclick="switchTab(3)"><i class="fas fa-list"></i> Buyurtmalar</button>
+  </div>
+
+  <!-- TAB 1: QO'SHISH -->
+  <div class="atab-content active" id="atab-content1">
+    <div class="form-group">
+      <label>Tovar nomi *</label>
+      <input type="text" id="pName" placeholder="Masalan: Samsung Galaxy A55"/>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Narxi (so'm) *</label>
+        <input type="number" id="pPrice" placeholder="3500000"/>
+      </div>
+      <div class="form-group">
+        <label>Eski narx</label>
+        <input type="number" id="pOldPrice" placeholder="4000000"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Kategoriya *</label>
+      <input type="text" id="pCategory" placeholder="Elektronika"/>
+    </div>
+    <div class="form-group">
+      <label>Rasm URL</label>
+      <input type="text" id="pImage" placeholder="https://... yoki 📱 emoji"/>
+    </div>
+    <div class="form-group">
+      <label>Tavsif</label>
+      <textarea id="pDesc" rows="3" placeholder="Tovar haqida..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>Teg (ixtiyoriy)</label>
+      <select id="pBadge">
+        <option value="">— Teg yo'q —</option>
+        <option value="new">🆕 Yangi</option>
+        <option value="hot">🔥 Ommabop</option>
+        <option value="sale">🏷️ Chegirma</option>
+        <option value="best">⭐ Top</option>
+      </select>
+    </div>
+    <button class="btn-primary full-width" onclick="addProduct()">
+      <i class="fas fa-plus"></i> Qo'shish
+    </button>
+  </div>
+
+  <!-- TAB 2: TOVARLAR -->
+  <div class="atab-content" id="atab-content2">
+    <div id="adminProductList"></div>
+  </div>
+
+  <!-- TAB 3: BUYURTMALAR -->
+  <div class="atab-content" id="atab-content3">
+    <div id="adminOrderList"></div>
+  </div>
+</div>
+
+<!-- CHECKOUT OVERLAY -->
+<div class="overlay" id="checkoutOverlay" onclick="closeCheckout()"></div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal">
+  <div class="panel-header">
+    <h3>📦 Buyurtma berish</h3>
+    <button class="close-btn" onclick="closeCheckout()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="checkout-summary" id="checkoutSummary"></div>
+  <div class="form-group">
+    <label>To'liq ismingiz *</label>
+    <input type="text" id="cName" placeholder="Abdullayev Jasur"/>
+  </div>
+  <div class="form-group">
+    <label>Telefon raqam *</label>
+    <input type="text" id="cPhone" placeholder="+998 90 123 45 67"/>
+  </div>
+  <div class="form-group">
+    <label>Yetkazib berish manzili *</label>
+    <input type="text" id="cAddress" placeholder="Toshkent, Chilonzor, 5-uy"/>
+  </div>
+  <div class="form-group">
+    <label>To'lov usuli</label>
+    <div class="payment-methods">
+      <label class="pm-option">
+        <input type="radio" name="payment" value="naqd" checked/> 💵 Naqd pul
+      </label>
+      <label class="pm-option">
+        <input type="radio" name="payment" value="karta"/> 💳 Karta
+      </label>
+      <label class="pm-option">
+        <input type="radio" name="payment" value="payme"/> 📱 Payme
+      </label>
+    </div>
+  </div>
+  <button class="btn-primary full-width" onclick="placeOrder()">
+    <i class="fas fa-check-circle"></i> Buyurtmani tasdiqlash
+  </button>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="overlay" id="detailOverlay" onclick="closeDetail()"></div>
+<div class="modal" id="detailModal"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="logo">
+      <span class="logo-text">Online<span class="logo-mix">Shop</span><span class="logo-mix2">MIX</span></span>
+    </div>
+    <p>© 2025 OnlineShopMIX. Barcha huquqlar himoyalangan.</p>
+    <div class="footer-links">
+      <span>📍 O'zbekiston</span>
+      <span>📞 +998 90 000 00 00</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
