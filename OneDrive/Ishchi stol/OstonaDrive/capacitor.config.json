@@ -1,0 +1,12 @@
+{
+  "appId": "uz.xorazm.ostonadrive",
+  "appName": "OstonaDrive",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#0d1b2a"
+  }
+}

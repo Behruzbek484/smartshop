@@ -1,0 +1,11 @@
+{
+  "name": "OstonaDrive",
+  "short_name": "OstonaDrive",
+  "description": "Xorazm viloyati Yangiariq tumani Ostona qishlog'i 3D haydash va taksi o'yini",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0d1b2a",
+  "theme_color": "#0d1b2a",
+  "icons": []
+}

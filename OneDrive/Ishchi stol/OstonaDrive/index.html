@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0d1b2a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="./manifest.json" />
+    <title>OstonaDrive — Xorazm, Yangiariq, Ostona</title>
+  </head>
+  <body>
+    <div id="game-root">
+      <canvas id="game-canvas"></canvas>
+      <!-- Floating 3D->2D labels for 10 villagers & landmarks -->
+      <div id="world-labels"></div>
+      <!-- Loading screen -->
+      <div id="loading-screen">
+        <div class="loader-card">
+          <div class="loader-badge">XORAZM • YANGIARIQ • OSTONA</div>
+          <h1 class="loader-title">Ostona<span>Drive</span></h1>
+          <p class="loader-sub">Haqiqiy Ostona qishlog'i xaritasi yuklanmoqda...</p>
+          <div class="loader-bar"><div id="loader-fill"></div></div>
+          <div id="loader-status">Xarita ma'lumotlari o'qilmoqda...</div>
+        </div>
+      </div>
+
+      <!-- Top HUD -->
+      <div id="hud-top" class="hidden">
+        <div class="hud-left">
+          <div class="hud-pill location-pill">
+            <span class="dot"></span>
+            <span id="hud-location">Ostona markazi</span>
+          </div>
+          <div class="hud-row">
+            <div class="hud-pill money-pill" id="hud-money">50 000 so'm</div>
+            <div class="hud-pill hp-pill">
+              <span class="hp-icon">❤</span>
+              <div class="mini-bar"><div id="hud-player-hp" style="width:100%"></div></div>
+            </div>
+          </div>
+          <div id="hud-alert" class="hud-alert hidden"></div>
+        </div>
+
+        <!-- Minimap -->
+        <div id="minimap-wrap" class="minimap-wrap" title="Xaritani ochish">
+          <canvas id="minimap-canvas" width="150" height="150"></canvas>
+          <div class="minimap-tag">OSTONA</div>
+        </div>
+      </div>
+
+      <!-- Taxi Active Banner -->
+      <div id="taxi-banner" class="hidden">
+        <div class="taxi-title" id="taxi-status-title">🚕 Taksi buyurtmasi</div>
+        <div class="taxi-desc" id="taxi-status-desc">Yo'lovchini oling</div>
+        <div class="taxi-dist" id="taxi-status-dist">0 m</div>
+      </div>
+
+      <!-- Interaction Prompt -->
+      <button id="action-prompt" class="action-prompt hidden">
+        <span id="action-prompt-text">Mashinaga chiqish</span>
+      </button>
+
+      <!-- Damage vignette -->
+      <div id="damage-flash"></div>
+      <!-- Rain droplets on windshield (visible in rain weather inside car) -->
+      <div id="rain-glass" class="hidden"></div>
+
+      <!-- Speedometer (only in car) -->
+      <div id="speed-cluster" class="hidden">
+        <div class="car-meta">
+          <div class="car-emblem" id="hud-car-emblem">B</div>
+          <div>
+            <div class="car-name" id="hud-car-name">Burgut</div>
+            <div class="car-dmg-wrap">
+              <span>Holat</span>
+              <div class="car-dmg-bar"><div id="hud-car-hp" style="width:100%"></div></div>
+            </div>
+            <div class="car-dmg-wrap" style="margin-top:2px;">
+              <span>Yoqilg'i</span>
+              <div class="car-dmg-bar"><div id="hud-car-fuel" style="width:100%;background:#38bdf8;"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="speed-readout">
+          <span id="hud-speed">0</span>
+          <small>km/s</small>
+        </div>
+        <div class="gear-pill" id="hud-gear">P</div>
+      </div>
+
+      <!-- Utility Quick Buttons (Top Right under minimap) -->
+      <div id="quick-actions" class="hidden">
+        <button class="icon-btn" id="btn-phone" title="Telefon (P)">📱</button>
+        <button class="icon-btn" id="btn-weather" title="Ob-havo almashtirish">🌦️</button>
+        <button class="icon-btn" id="btn-cam" title="Kamera (C)">🎥</button>
+        <button class="icon-btn" id="btn-lights" title="Chiroqlar (L)">💡</button>
+        <button class="icon-btn" id="btn-horn" title="Signal (H)">📢</button>
+        <button class="icon-btn" id="btn-exit-car" title="Chiqish / Kirish (F)">🚪</button>
+      </div>
+
+      <!-- Mobile Touch Controls -->
+      <div id="touch-controls" class="hidden">
+        <!-- Driving Controls -->
+        <div id="drive-touch">
+          <div class="steer-group">
+            <button class="touch-btn steer-btn" id="btn-left">◀</button>
+            <button class="touch-btn steer-btn" id="btn-right">▶</button>
+          </div>
+          <div class="pedal-group">
+            <button class="touch-btn brake-btn" id="btn-brake">TORMOZ</button>
+            <button class="touch-btn gas-btn" id="btn-gas">GAZ</button>
+          </div>
+        </div>
+        <!-- On-foot Controls -->
+        <div id="walk-touch" class="hidden">
+          <div id="joystick-zone">
+            <div id="joystick-base"><div id="joystick-knob"></div></div>
+          </div>
+          <div class="walk-actions">
+            <button class="touch-btn run-btn" id="btn-run">YUGUR</button>
+            <button class="touch-btn jump-btn" id="btn-jump">SAKR</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Start Menu Overlay -->
+      <div id="start-overlay" class="hidden">
+        <div class="start-card">
+          <div class="start-kicker">Xorazm viloyati • Yangiariq tumani • Muallif: Behruzbek</div>
+          <h1 class="start-logo">Ostona<span>Drive</span></h1>
+          <p class="start-desc">
+            Haqiqiy Ostona qishlog'i bo'ylab <b>Burgut</b>, <b>Buxanka</b> va
+            <b>Comfort</b> mashinalari, <b>Uchastkavoy Bog'ibek</b> patrul mashinasi, ob-havo va <b>Ostona Qabristoni</b>.
+          </p>
+          <div class="car-picker" id="start-car-picker"></div>
+          <button id="btn-play" class="play-btn">O'YINNI BOSHLASH</button>
+          <div class="controls-hint">
+            PC: <b>WASD</b> haydash/yurish • <b>F</b> kirish/chiqish • <b>E</b> taksi/ziyorat/kasalxona •
+            <b>P</b> telefon • <b>C</b> kamera • <b>H</b> signal • <b>L</b> chiroq
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Game Smartphone -->
+      <div id="phone-overlay" class="hidden">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-status">
+            <span id="phone-clock">12:00</span>
+            <span>Ostona 4G 🔋 94%</span>
+          </div>
+          <div class="phone-screen" id="phone-screen"></div>
+          <div class="phone-home-bar">
+            <button id="phone-back" class="phone-nav-btn">◀ Orqaga</button>
+            <button id="phone-home" class="phone-nav-btn">● Bosh</button>
+            <button id="phone-close" class="phone-nav-btn">✕ Yopish</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hospital Respawn Modal -->
+      <div id="hospital-modal" class="hidden">
+        <div class="hosp-card">
+          <div class="hosp-cross">✚</div>
+          <h2>Ostona Kasalxonasi</h2>
+          <p id="hosp-msg">Siz avariyaga uchradingiz va shifokorlar yordami bilan davolandingiz.</p>
+          <button id="btn-hosp-ok" class="play-btn">Davom etish</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
